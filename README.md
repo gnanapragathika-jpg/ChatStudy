@@ -1,40 +1,51 @@
-Ex. No:1b Study of Client Server Chat Applications
-Aim:
+## Ex. No:1b Study of Client Server Chat Applications
+
+## Aim:
+
 To perform a study on Client Server Chat Applications
 
-Introduction:
+## Introduction:
+
 Client-server chat applications are a category of networked software that enables real-time communication between users over a network. This study explores the key components, architecture, and considerations in the development of client-server chat applications, highlighting their significance and common implementation practices. Client-server chat applications are software systems that enable real-time communication between users over a network. These applications follow a client-server model, where one component (the server) manages connections and facilitates communication, while the other component (the client) interacts with the server to send and receive messages. Below are the fundamental aspects and components involved in the basics of client-server chat applications:
 
-1. Client-Server Model:
+## 1. Client-Server Model:
+
 • Server: • The server is a central component that listens for incoming connections from clients. • It manages the communication channels and facilitates the exchange of messages between clients. • It may handle user authentication, message routing, and other core functionalities. • Client: • Clients are users or devices that connect to the server to participate in the chat. • Each client has a unique identity, often represented by a username. • Clients interact with the server to send and receive messages.
 
-2. Communication Protocols:
+## 2. Communication Protocols:
 • Communication between clients and servers often relies on established protocols. The choice of protocol influences the behavior of the chat application. • TCP (Transmission Control Protocol): • Provides reliable, connection-oriented communication. • Ensures the ordered and error-free exchange of messages.
 
 • UDP (User Datagram Protocol): • Connectionless and operates in a best-effort mode. • Faster but may result in message loss or disorder.
 
-3. Socket Programming:
+## 3. Socket Programming:
+
 • Sockets:
 
 • Sockets serve as communication endpoints. • Each client and the server has a socket for sending and receiving data.
 
 • Functions: • Socket programming involves functions for creating, binding, listening, accepting connections, and sending/receiving data through sockets.
 
-4. User Authentication:
+## 4. User Authentication:
+
 • For security and privacy, chat applications often implement user authentication mechanisms. • Users are required to provide credentials (e.g., username and password) to access the chat system. • More advanced methods like tokens or secure protocols can enhance authentication. 5. Message Routing: • The server is responsible for routing messages from one client to another. • It ensures that messages are delivered to the intended recipients. • Message routing may involve maintaining a list of connected users and their associated sockets.
 
-Architecture:
+## Architecture:
+
 Client-Server Model:
 Client-server chat applications typically follow the client-server model, where one entity acts as the server, managing connections and facilitating communication, and one or more entities act as clients, initiating communication with the server.
 
-Communication Protocols:
+## Communication Protocols:
+
 The choice of communication protocol is crucial. Many chat applications use TCP (Transmission Control Protocol) for reliable, connection-oriented communication to ensure the ordered and error-free exchange of messages. User Authentication: User authentication mechanisms are essential to ensure secure and authorized access to the chat system. This can involve username-password authentication or more advanced methods like tokens.
 
-Components of Client-Server Chat Applications:
-Server-Side Components:
+## Components of Client-Server Chat Applications:
+
+## Server-Side Components:
+
 • Socket Handling: The server manages incoming client connections using sockets, creating a separate thread or process for each connected client. • User Management: Maintaining information about connected users, their status, and handling login/logout functionality. • Message Routing: Implementing logic to route messages from one client to another, ensuring proper delivery.
 
-Considerations in Development:
+## Considerations in Development:
+
 Concurrency and Multithreading: • Chat applications often require handling multiple connections simultaneously. The server must be designed to support concurrency, commonly achieved through multithreading or asynchronous programming.
 
 Security: • Ensuring the security of user data and messages is paramount. Encryption techniques, such as SSL/TLS, can be implemented to secure data in transit. Proper user authentication mechanisms help prevent unauthorized access.
@@ -49,71 +60,101 @@ Client-server chat applications are versatile tools that facilitate real-time co
 
 Client-server chat applications are foundational to real-time communication over networks. They incorporate principles of socket programming, communication protocols, and security mechanisms to provide a seamless user experience. Understanding the basics of client-server chat applications is essential for developers involved in networked application development, as they form the backbone of various collaborative communication systems. As technology evolves, chat applications continue to adapt, incorporating new features and technologies to enhance user interaction and connectivity.
 
-PROGRAM
-CLIENT.PY
+ ## Algorithm:
 
+1. Start the program.
+2. Create a server socket using the socket() function.
+3. Bind the server socket to an IP address and port number using bind().
+4. Listen for client connections using listen().
+5. Create a client socket and connect to the server using connect().
+6. Accept the client connection using accept().
+7. The client enters and sends a message to the server.
+8. The server receives the message using recv() and displays it.
+9. The server sends a reply to the client using send().
+10. The client receives and displays the reply.
+11. Repeat the sending and receiving process until the chat ends.
+12. Close the client and server sockets using close().
+13. Stop the program.
 
+## server chat code:
 
-
+```
 import socket
 
-# Client setup
-host = '127.0.0.1'   # Same as server
-port = 5000
+# Create socket
+server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
-client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-client_socket.connect((host, port))
+host = "127.0.0.1"
+port = 12345
 
-while True:
-    message = input("Client: ")
-    client_socket.send(message.encode())
-    data = client_socket.recv(1024).decode()
-    print("Server:", data)
+# Bind and listen
+server.bind((host, port))
+server.listen(1)
 
-client_socket.close()
-SERVER.PY
+print("Server waiting for connection...")
 
-
-
-import socket
-
-# Server setup
-host = '127.0.0.1'   # Localhost
-port = 5000          # Port number
-
-server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-server_socket.bind((host, port))
-server_socket.listen(1)
-
-print("Server is listening on", host, ":", port)
-conn, addr = server_socket.accept()
-print("Connection from:", addr)
+conn, addr = server.accept()
+print("Connected to:", addr)
 
 while True:
-    data = conn.recv(1024).decode()
-    if not data:
+    # Receive message from client
+    client_msg = conn.recv(1024).decode()
+    print("Client:", client_msg)
+
+    if client_msg.lower() == "exit":
         break
-    print("Client:", data)
-    message = input("Server: ")
-    conn.send(message.encode())
+
+    # Send message to client
+    msg = input("Server: ")
+    conn.send(msg.encode())
+
+    if msg.lower() == "exit":
+        break
 
 conn.close()
+server.close()
+```
 
+## client chat code;
 
-OUTPUT:
+```
+import socket
 
-![WhatsApp Image 2026-03-16 at 8 21 55 AM](https://github.com/user-attachments/assets/09dcb90b-0bd9-408f-be36-bcdcf98e23b0)
+# Create socket
+client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
-![WhatsApp Image 2026-03-16 at 8 21 42 AM](https://github.com/user-attachments/assets/4e7d904c-9fab-48bd-af3f-2897ff769a79)
+host = "127.0.0.1"
+port = 12345
 
+# Connect to server
+client.connect((host, port))
 
-Result:
+while True:
+    # Send message to server
+    msg = input("Client: ")
+    client.send(msg.encode())
 
-Thus the study on Client Server Chat Applications has been performed
+    if msg.lower() == "exit":
+        break
 
+    # Receive reply from server
+    server_msg = client.recv(1024).decode()
+    print("Server:", server_msg)
 
+    if server_msg.lower() == "exit":
+        break
 
+client.close()
+```
 
+## server output:
 
+<img width="1907" height="1068" alt="image" src="https://github.com/user-attachments/assets/094fbb44-7055-4562-84a3-02a7b11e1ae1" />
 
-     
+## client output:
+
+<img width="1907" height="1068" alt="image" src="https://github.com/user-attachments/assets/cbcc2e28-07bc-4a3e-9463-0a99111e0793" />
+
+## Result:
+
+Thus, the study on client server chat applications has been performed.
